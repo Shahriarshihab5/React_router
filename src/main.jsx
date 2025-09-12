@@ -12,11 +12,14 @@ import Users from './assets/Components/Users/Users.jsx'
 import Settings from './assets/Components/Settings/Settings.jsx'
 import UserDetails from './assets/Components/userDetails/UserDetails.jsx'
 import Posts from './assets/Components/Posts/Posts.jsx'
+import PostDetails from './assets/Components/PostDetails/PostDetails.jsx'
+import ErrorPage from './assets/ErrorPage/ErrorPage.jsx'
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <Home />,
+    errorElement:<ErrorPage></ErrorPage>,
     children: [
       {
         path: 'about',   
@@ -47,6 +50,11 @@ const router = createBrowserRouter([
         element:<Posts></Posts>,
 
 
+      },
+      {
+        path:'/post/:postId',
+        loader:({params})=>fetch(`https://jsonplaceholder.typicode.com/posts/${params.postId}`),
+        element:<PostDetails></PostDetails>,
       },
     ]
   }
